@@ -30,7 +30,7 @@ Add this repository as a patch source in Morphe Manager:
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v2.2.0-dev.2](https://github.com/MatthewRiley05/Machu-Morphe-Patches/releases/tag/v2.2.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;8 patches total
+> **[v2.2.0-dev.3](https://github.com/MatthewRiley05/Machu-Morphe-Patches/releases/tag/v2.2.0-dev.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;12 patches total
 <details open>
 <summary>📦 Earth Super Wallpaper&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
 <br>
@@ -46,6 +46,24 @@ Add this repository as a patch source in Morphe Manager:
 |----------|----------------|-----------|
 | [Delay screen-off zoom-out](#delay-screen-off-zoom-out) | Delays the AOD zoom-out on screen-off so the device's closing animation can finish first. The delay is configurable (default 500 ms). | • Zoom-out delay (ms) |
 | [Earth Super Wallpaper (AOSP)](#earth-super-wallpaper-aosp) | Makes the official Earth Super Wallpaper work on non-MIUI Android: removes MIUI framework crashes, fixes ambient-mode and weather settings, adds the five desk positions, restores the unlock animation, and keeps picker applies stable. |  |
+
+</details>
+
+<details open>
+<summary>📦 Geometry Super Wallpaper&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.miui.miwallpaper.geometry`
+
+**🎯 Supported versions:**
+
+| ALPHA-2.7.574-11141619-vulkan |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Delay screen-off zoom-out (Geometry)](#delay-screen-off-zoom-out-geometry) | Delays the AOD zoom-out on screen-off so the device's closing animation can finish first. The delay is configurable (default 500 ms). | • Zoom-out delay (ms) |
+| [Geometry Super Wallpaper (AOSP)](#geometry-super-wallpaper-aosp) | Makes the official Geometry Super Wallpaper work on non-MIUI Android: removes MIUI framework crashes, fixes ambient-mode and weather settings, restores the unlock animation, and keeps picker applies stable. |  |
 
 </details>
 
@@ -100,6 +118,24 @@ Add this repository as a patch source in Morphe Manager:
 |----------|----------------|-----------|
 | [Delay screen-off zoom-out (Saturn)](#delay-screen-off-zoom-out-saturn) | Delays the AOD zoom-out on screen-off so the device's closing animation can finish first. The delay is configurable (default 500 ms). | • Zoom-out delay (ms) |
 | [Saturn Super Wallpaper (AOSP)](#saturn-super-wallpaper-aosp) | Makes the official Saturn Super Wallpaper work on non-MIUI Android: removes MIUI framework crashes, fixes ambient-mode and weather settings, restores the unlock animation, and keeps picker applies stable. |  |
+
+</details>
+
+<details open>
+<summary>📦 Snow Mountain Super Wallpaper&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Package name:** `com.miui.miwallpaper.snowmountain`
+
+**🎯 Supported versions:**
+
+| ALPHA-2.7.575-12301939-vulkan |
+| :---: |
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Delay screen-off zoom-out (Snow Mountain)](#delay-screen-off-zoom-out-snow-mountain) | Delays the AOD zoom-out on screen-off so the device's closing animation can finish first. The delay is configurable (default 500 ms). | • Zoom-out delay (ms) |
+| [Snow Mountain Super Wallpaper (AOSP)](#snow-mountain-super-wallpaper-aosp) | Makes the official Snow Mountain Super Wallpaper work on non-MIUI Android: removes MIUI framework crashes, fixes ambient-mode and weather settings, restores the unlock animation, and keeps picker applies stable. |  |
 
 </details>
 
