@@ -11,8 +11,9 @@ branch as Morphe pre-releases.
 ### Version 2.0
 
 The 2.0 line targets only the official Filament build
-(`ALPHA-2.6.575-09041449-ogl-64`). The old 2.6.561 Unity port and its legacy
-patch paths were removed. Both the Earth and Moon Super Wallpapers are supported.
+(`ALPHA-2.6.575-09041449-ogl-64`) for Earth and Moon, and the official Unity
+build (`ALPHA-2.6.574-11131423-ogl-64`) for Mars. The old 2.6.561 Earth Unity
+port and its legacy patch paths were removed.
 
 ### How to use these patches
 
@@ -235,6 +236,29 @@ The **Moon Super Wallpaper (AOSP)** patch mirrors the Earth patch:
 An optional **Delay screen-off zoom-out (Moon)** patch is also available. It
 uses the same configurable 100–1000 ms delay (default 500 ms) as the Earth
 version.
+
+## 🔴 Mars Super Wallpaper – AOSP compatibility
+
+AOSP compatibility and unlock/pause fixes are available for
+`com.miui.miwallpaper.mars`, targeting the official Unity build
+`ALPHA-2.6.574-11131423-ogl-64` (`versionCode 206000574`).
+
+The **Mars Super Wallpaper (AOSP)** patch provides:
+
+- Replaces MIUI-only framework calls (`miui.os.Build`, `MiuiSettings`,
+  `miui.util.FeatureParser`, MIUI AOD settings) with AOSP-safe defaults.
+- Disables ambient-mode metadata so AOSP does not require the signature-only
+  `AMBIENT_WALLPAPER` permission.
+- Removes the unguarded `Settings.Global` weather writes.
+- Exposes all five Mars desk positions through `MarsSuperWallpaper1..4`, each
+  in its own process, with position-specific wallpaper metadata.
+- Skips Unity manipulation for preview engines so picker applies stay stable.
+- Registers `ACTION_USER_PRESENT` unconditionally on Android 14+, drops the
+  stale preview/command-notification early-returns and `DisplayUtils` gate,
+  and raises Unity pause delays so the unlock animation and idle rendering work.
+
+An optional **Delay screen-off zoom-out (Mars)** patch is also available with
+the same configurable 100–1000 ms delay (default 500 ms).
 
 ## 🛠️ Building locally
 
