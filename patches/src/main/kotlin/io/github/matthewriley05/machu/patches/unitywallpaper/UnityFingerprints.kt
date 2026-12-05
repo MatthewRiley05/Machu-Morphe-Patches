@@ -1,4 +1,4 @@
-package io.github.matthewriley05.machu.patches.marswallpaper
+package io.github.matthewriley05.machu.patches.unitywallpaper
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
@@ -9,13 +9,12 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-// Official Unity builds (ALPHA-2.6.574) extend SuperWallpaper.
 internal const val BASE_SUPER_WALLPAPER =
     "Lcom/miui/miwallpaper/basesuperwallpaper/SuperWallpaper;"
 internal const val BASE_SUPER_ENGINE =
     "Lcom/miui/miwallpaper/basesuperwallpaper/SuperWallpaper\$SuperWallpaperEngine;"
-internal const val MARS_SUPER_WALLPAPER =
-    "Lcom/miui/miwallpaper/mars/superwallpaper/MarsSuperWallpaper;"
+internal const val AOD_DELAY_HELPER =
+    "Lcom/miui/miwallpaper/basesuperwallpaper/SuperWallpaperAodDelay;"
 
 private const val DISPLAY_UTILS =
     "Lcom/miui/miwallpaper/baselib/utils/DisplayUtils;"
@@ -52,10 +51,6 @@ private val ON_RECEIVE_PARAMETERS = listOf(
 // Pause delays (Unity builds ALPHA-2.6.574)
 // ---------------------------------------------------------------------------
 
-/**
- * `SuperWallpaper.getDeskPauseDelay()` returns the 5 second delay used before
- * pausing the Unity renderer.
- */
 internal object UnityDeskPauseDelayFingerprint : Fingerprint(
     definingClass = BASE_SUPER_WALLPAPER,
     name = "getDeskPauseDelay",
@@ -64,10 +59,6 @@ internal object UnityDeskPauseDelayFingerprint : Fingerprint(
     filters = listOf(literal(5000)),
 )
 
-/**
- * `SuperWallpaper.getWallPaperAod2LockPauseDelay()` returns the 5 second delay
- * used before pausing the Unity renderer.
- */
 internal object UnityAod2LockPauseDelayFingerprint : Fingerprint(
     definingClass = BASE_SUPER_WALLPAPER,
     name = "getWallPaperAod2LockPauseDelay",
@@ -76,10 +67,6 @@ internal object UnityAod2LockPauseDelayFingerprint : Fingerprint(
     filters = listOf(literal(5000)),
 )
 
-/**
- * `SuperWallpaper.getWallPaperOffsetDelay()` returns the 5 second delay used
- * before pausing the Unity renderer.
- */
 internal object UnityWallPaperOffsetDelayFingerprint : Fingerprint(
     definingClass = BASE_SUPER_WALLPAPER,
     name = "getWallPaperOffsetDelay",
@@ -88,10 +75,6 @@ internal object UnityWallPaperOffsetDelayFingerprint : Fingerprint(
     filters = listOf(literal(5000)),
 )
 
-/**
- * `SuperWallpaper.sendInitBlockPause()` schedules `MSG_UNITY_PAUSE` 5 seconds
- * after initialization when `mInited` is already true.
- */
 internal object UnitySendInitBlockPauseFingerprint : Fingerprint(
     definingClass = BASE_SUPER_WALLPAPER,
     name = "sendInitBlockPause",
@@ -100,10 +83,6 @@ internal object UnitySendInitBlockPauseFingerprint : Fingerprint(
     filters = listOf(literal(5000)),
 )
 
-/**
- * The worker thread spawned by `sendInitBlockPause()` schedules `MSG_UNITY_PAUSE`
- * 5 seconds after `mInited` becomes true.
- */
 internal object UnityInitBlockRunnablePauseFingerprint : Fingerprint(
     interfaces = listOf("Ljava/lang/Runnable;"),
     name = "run",
@@ -119,10 +98,6 @@ internal object UnityInitBlockRunnablePauseFingerprint : Fingerprint(
     ),
 )
 
-/**
- * `SuperWallpaper$1.onDarkModeChanged()` schedules `MSG_UNITY_PAUSE` 5 seconds
- * after switching day/night mode.
- */
 internal object UnityDarkModeCallbackPauseFingerprint : Fingerprint(
     interfaces = listOf(DARK_MODE_CALLBACK),
     name = "onDarkModeChanged",
@@ -131,10 +106,6 @@ internal object UnityDarkModeCallbackPauseFingerprint : Fingerprint(
     filters = listOf(literal(5000)),
 )
 
-/**
- * `SuperWallpaperEngine.onCommand("action_land")` schedules `MSG_UNITY_PAUSE`
- * with a hardcoded 5 second delay.
- */
 internal object UnityActionLandPauseFingerprint : Fingerprint(
     definingClass = BASE_SUPER_ENGINE,
     name = "onCommand",
@@ -157,12 +128,6 @@ internal object UnityActionLandPauseFingerprint : Fingerprint(
 // Unlock animation (USER_PRESENT on Android 14+)
 // ---------------------------------------------------------------------------
 
-/**
- * On Android 14+, `USE_COMMAND_NOTIFICATION` skips registering
- * `ACTION_USER_PRESENT` on the broadcast receiver, expecting SystemUI's
- * privileged `keyguardgoingaway` command instead. Register `USER_PRESENT`
- * unconditionally after `AOD_PREVIEW`.
- */
 internal object UnityUserPresentIntentFilterFingerprint : Fingerprint(
     definingClass = BASE_SUPER_WALLPAPER,
     name = "onCreate",
@@ -180,10 +145,6 @@ internal object UnityUserPresentIntentFilterFingerprint : Fingerprint(
     ),
 )
 
-/**
- * The `USER_PRESENT` branch of the broadcast receiver returns early when
- * `USE_COMMAND_NOTIFICATION` is true or when `mIsPreview` is set.
- */
 internal object UnityUserPresentBranchFingerprint : Fingerprint(
     superclass = "Landroid/content/BroadcastReceiver;",
     name = "onReceive",
@@ -206,10 +167,6 @@ internal object UnityUserPresentBranchFingerprint : Fingerprint(
     ),
 )
 
-/**
- * `SuperWallpaper`'s broadcast receiver posts the `"Desk"` Unity message with
- * a 100 ms delay.
- */
 internal object UnityDeskMessagePostFingerprint : Fingerprint(
     superclass = "Landroid/content/BroadcastReceiver;",
     name = "onReceive",
@@ -230,10 +187,6 @@ internal object UnityDeskMessagePostFingerprint : Fingerprint(
     ),
 )
 
-/**
- * The `Runnable` posted by the receiver discards the `"Desk"` message unless
- * the display state is `DESK` (4).
- */
 internal object UnityDisplayStateCheckFingerprint : Fingerprint(
     interfaces = listOf("Ljava/lang/Runnable;"),
     name = "run",
@@ -260,10 +213,6 @@ internal object UnityDisplayStateCheckFingerprint : Fingerprint(
 // AOSP compatibility
 // ---------------------------------------------------------------------------
 
-/**
- * `WallpaperAuthorityUtils.<clinit>` reads `miui.os.Build.IS_INTERNATIONAL_BUILD`,
- * which crashes on AOSP. Use the non-international default.
- */
 internal object IsInternationalBuildFingerprint : Fingerprint(
     definingClass = WALLPAPER_AUTHORITY_UTILS,
     name = "<clinit>",
@@ -278,10 +227,6 @@ internal object IsInternationalBuildFingerprint : Fingerprint(
     ),
 )
 
-/**
- * `CommonUtils.getScreenSize()` reads `miui.os.Build.IS_TABLET`, which crashes
- * on AOSP. Treat non-MIUI devices as phones.
- */
 internal object IsTabletFingerprint : Fingerprint(
     definingClass = COMMON_UTILS,
     name = "getScreenSize",
@@ -296,10 +241,6 @@ internal object IsTabletFingerprint : Fingerprint(
     ),
 )
 
-/**
- * `MiuiWallpaperManager.getFitScreenWallpaperPreview()` also reads
- * `miui.os.Build.IS_TABLET`, which crashes on AOSP.
- */
 internal object MiuiWallpaperManagerIsTabletFingerprint : Fingerprint(
     definingClass = MIUI_WALLPAPER_MANAGER,
     name = "getFitScreenWallpaperPreview",
@@ -314,10 +255,6 @@ internal object MiuiWallpaperManagerIsTabletFingerprint : Fingerprint(
     ),
 )
 
-/**
- * The official method calls `isVideo24Wallpaper()`, which reaches
- * `miui.os.Build.DEVICE`. Return true to avoid that path.
- */
 internal object IsThemeLockLiveWallpaperFingerprint : Fingerprint(
     definingClass = WALLPAPER_AUTHORITY_UTILS,
     name = "isThemeLockLiveWallpaper",
@@ -325,10 +262,6 @@ internal object IsThemeLockLiveWallpaperFingerprint : Fingerprint(
     parameters = listOf(CONTEXT),
 )
 
-/**
- * The official method reads MIUI's AOD setting. On AOSP the key is absent and
- * the method returns false, so AOD is never treated as enabled.
- */
 internal object IsAodOpenedFingerprint : Fingerprint(
     definingClass = AOD_UTILS,
     name = "isAodOpened",
@@ -336,10 +269,6 @@ internal object IsAodOpenedFingerprint : Fingerprint(
     parameters = listOf(CONTEXT),
 )
 
-/**
- * The official method reads MIUI's `aod_using_super_wallpaper` setting. On AOSP
- * the key is absent and the method returns false.
- */
 internal object IsAodUsingSuperWallpaperStyleFingerprint : Fingerprint(
     definingClass = AOD_UTILS,
     name = "isAodUsingSuperWallpaperStyle",
@@ -347,10 +276,6 @@ internal object IsAodUsingSuperWallpaperStyleFingerprint : Fingerprint(
     parameters = listOf(CONTEXT),
 )
 
-/**
- * Defensive stub for `Lmiui/util/FeatureParser;->getBoolean` in
- * `AodUtils.supportAod()`. `miui.util.FeatureParser` does not exist on AOSP.
- */
 internal object SupportAodFingerprint : Fingerprint(
     definingClass = AOD_UTILS,
     name = "supportAod",
@@ -365,11 +290,6 @@ internal object SupportAodFingerprint : Fingerprint(
     ),
 )
 
-/**
- * `UIDarkModeHelper$1.onChange()` reads `android.provider.MiuiSettings.System`,
- * which does not exist on AOSP and kills the wallpaper service during
- * `UIDarkModeHelper` construction.
- */
 internal object DarkModeMiuiSettingsFingerprint : Fingerprint(
     superclass = "Landroid/database/ContentObserver;",
     name = "onChange",
@@ -384,10 +304,6 @@ internal object DarkModeMiuiSettingsFingerprint : Fingerprint(
     ),
 )
 
-/**
- * Defensive stub for the `miui.os.Build.DEVICE` path reached from
- * `isVideo24Wallpaper()`. No MIUI device is a Video24 device.
- */
 internal object SupportVideo24WallpaperFingerprint : Fingerprint(
     definingClass = WALLPAPER_AUTHORITY_UTILS,
     name = "supportVideo24Wallpaper",
@@ -399,11 +315,6 @@ internal object SupportVideo24WallpaperFingerprint : Fingerprint(
 // Weather/day-night settings & desk positions
 // ---------------------------------------------------------------------------
 
-/**
- * `WeatherUtils$1.onPostExecute()` writes sunrise/sunset values to
- * `Settings.Global`, which throws `SecurityException` without the
- * signature-only `WRITE_SECURE_SETTINGS` permission.
- */
 internal object WeatherSettingsWritesFingerprint : Fingerprint(
     definingClass = WEATHER_UTILS_ASYNC,
     name = "onPostExecute",
@@ -411,11 +322,6 @@ internal object WeatherSettingsWritesFingerprint : Fingerprint(
     parameters = listOf("Landroid/util/Pair;"),
 )
 
-/**
- * `SuperWallpaperUtils.getSuperWallpaperHomePosition()` reads the desk position
- * from MIUI `Settings.Secure`. The position services derive their position from
- * the service class name instead.
- */
 internal object SuperWallpaperHomePositionFingerprint : Fingerprint(
     definingClass = SUPER_WALLPAPER_UTILS,
     name = "getSuperWallpaperHomePosition",

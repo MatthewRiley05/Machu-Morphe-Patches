@@ -1,16 +1,12 @@
 package io.github.matthewriley05.machu.patches.marswallpaper
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.intSliderOption
-import com.android.tools.smali.dexlib2.AccessFlags
 import io.github.matthewriley05.machu.patches.marswallpaper.Constants.COMPATIBILITY_MARS_SUPER_WALLPAPER
+import io.github.matthewriley05.machu.patches.unitywallpaper.applyUnityAodDelayPatch
 
-private const val AOD_DELAY_HELPER =
-    "Lcom/miui/miwallpaper/basesuperwallpaper/SuperWallpaperAodDelay;"
+private const val MARS_SUPER_WALLPAPER =
+    "Lcom/miui/miwallpaper/mars/superwallpaper/MarsSuperWallpaper;"
 
 /**
  * Delays the AOD zoom-out when the screen turns off. Some devices, including
@@ -40,55 +36,9 @@ val marsSuperWallpaperAodDelayPatch = bytecodePatch(
     dependsOn(marsSuperWallpaperPatch)
 
     execute {
-        if (classDefByOrNull(MARS_SUPER_WALLPAPER) == null ||
-            classDefByOrNull(BASE_SUPER_WALLPAPER) == null
-        ) {
-            throw PatchException(
-                "This patch requires the official Mars Unity build (ALPHA-2.6.574).",
-            )
-        }
-
-        val delay = delayMs.value ?: 500
-
-        // SuperWallpaperAodDelay is in the same package, so package-private access is enough.
-        val aodStateMatch = AodStateMethodFingerprint.matchOrNull()
-            ?: throw PatchException("Failed to match $AodStateMethodFingerprint")
-
-        val aodStateMethod = aodStateMatch.method
-        aodStateMethod.setAccessFlags(
-            aodStateMethod.accessFlags and AccessFlags.PRIVATE.value.inv(),
+        applyUnityAodDelayPatch(
+            targetClass = MARS_SUPER_WALLPAPER,
+            delayMs = delayMs.value ?: 500,
         )
-
-        val callMatch = AodStateCallFingerprint.matchOrNull()
-            ?: throw PatchException("Failed to match $AodStateCallFingerprint")
-
-        val index = callMatch.instructionMatches.first().index
-        val method = callMatch.method
-
-        method.replaceInstruction(
-            index,
-            "iget-object v1, p0, $BASE_SUPER_ENGINE->this\$0:$BASE_SUPER_WALLPAPER",
-        )
-        method.addInstructions(
-            index + 1,
-            """
-                invoke-static { v1 }, $BASE_SUPER_WALLPAPER->access${'$'}100($BASE_SUPER_WALLPAPER)Landroid/os/Handler;
-                move-result-object v1
-                const-wide/16 v2, 0x${delay.toString(16)}
-                invoke-static { v1, p0, v0, v2, v3 }, $AOD_DELAY_HELPER->post(Landroid/os/Handler;${BASE_SUPER_ENGINE}IJ)V
-            """,
-        )
-
-        // The delayed transition must not run after the display wakes or after
-        // the engine is torn down.
-        listOf(AodWakeUpFingerprint, AodDestroyFingerprint).forEach { fingerprint ->
-            val match = fingerprint.matchOrNull()
-                ?: throw PatchException("Failed to match $fingerprint")
-
-            match.method.addInstruction(
-                0,
-                "invoke-static {}, $AOD_DELAY_HELPER->cancel()V",
-            )
-        }
     }
 }

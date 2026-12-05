@@ -12,7 +12,7 @@ branch as Morphe pre-releases.
 
 The 2.0 line targets only the official Filament build
 (`ALPHA-2.6.575-09041449-ogl-64`) for Earth and Moon, and the official Unity
-build (`ALPHA-2.6.574-11131423-ogl-64`) for Mars. The old 2.6.561 Earth Unity
+builds (`ALPHA-2.6.574`) for Mars and Saturn. The old 2.6.561 Earth Unity
 port and its legacy patch paths were removed.
 
 ### How to use these patches
@@ -276,6 +276,21 @@ The **Mars Super Wallpaper (AOSP)** patch provides:
   and raises Unity pause delays so the unlock animation and idle rendering work.
 
 An optional **Delay screen-off zoom-out (Mars)** patch is also available with
+the same configurable 100–1000 ms delay (default 500 ms).
+
+## 🪐 Saturn Super Wallpaper – AOSP compatibility
+
+AOSP compatibility and unlock/pause fixes are available for
+`com.miui.miwallpaper.saturn`, targeting the official Unity build
+`ALPHA-2.6.574-11141617-ogl-64` (`versionCode 206000574`).
+
+The **Saturn Super Wallpaper (AOSP)** patch shares the same Unity AOSP/unlock
+fixes as Mars (MIUI framework stubs, weather settings, preview engine
+isolation, `ACTION_USER_PRESENT` handling, and pause-delay removal), disables
+ambient-mode metadata, and removes the broken `SaturnPreviewSuperWallpaper`
+entry.
+
+An optional **Delay screen-off zoom-out (Saturn)** patch is also available with
 the same configurable 100–1000 ms delay (default 500 ms).
 
 ## 🛠️ Building locally
