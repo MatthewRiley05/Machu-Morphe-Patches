@@ -10,10 +10,12 @@ branch as Morphe pre-releases.
 
 ### Version 2.0
 
-The 2.0 line targets only the official Filament build
-(`ALPHA-2.6.575-09041449-ogl-64`) for Earth and Moon, and the official Unity
-builds (`ALPHA-2.6.574`) for Mars and Saturn. The old 2.6.561 Earth Unity
-port and its legacy patch paths were removed.
+The 2.0 line targets the official Filament builds
+(`ALPHA-2.6.575-09041449-ogl-64`) for Earth and Moon, the official Unity builds
+for Mars and Saturn (`ALPHA-2.6.574`) and Geometry
+(`ALPHA-2.7.574-11141619-vulkan`), and the official MRE build for Snow Mountain
+(`ALPHA-2.7.575-12301939-vulkan`). The old 2.6.561 Earth Unity port and its
+legacy patch paths were removed.
 
 ### How to use these patches
 
@@ -310,6 +312,50 @@ entry.
 
 An optional **Delay screen-off zoom-out (Saturn)** patch is also available with
 the same configurable 100–1000 ms delay (default 500 ms).
+
+## 🔷 Geometry Super Wallpaper – AOSP compatibility
+
+AOSP compatibility and unlock/pause fixes are available for
+`com.miui.miwallpaper.geometry`, targeting the official Unity build
+`ALPHA-2.7.574-11141619-vulkan` (`versionCode 207000574`).
+
+The **Geometry Super Wallpaper (AOSP)** patch shares the Unity AOSP/unlock
+fixes (MIUI framework stubs, weather settings, preview engine isolation,
+`ACTION_USER_PRESENT` handling, and pause-delay removal), also raises
+`GeometrySuperWallpaper.getDeskPauseDelay()` and `getWallPaperOffsetDelay()` to
+`0x7fffffff`, disables ambient-mode metadata, removes the broken
+`GeometryPreviewSuperWallpaper` entry, and sets the service label to
+`"Geometry"`.
+
+An optional **Delay screen-off zoom-out (Geometry)** patch is also available
+with the same configurable 100–1000 ms delay (default 500 ms).
+
+## 🏔️ Snow Mountain Super Wallpaper – AOSP compatibility
+
+AOSP compatibility and unlock/pause fixes are available for
+`com.miui.miwallpaper.snowmountain`, targeting the official MRE build
+`ALPHA-2.7.575-12301939-vulkan` (`versionCode 207000575`).
+
+The **Snow Mountain Super Wallpaper (AOSP)** patch provides:
+
+- Replaces MIUI-only framework calls (`miui.os.UserHandle`, `miui.os.Build`,
+  `MiuiSettings$System`, MIUI AOD settings) and strips unused MIUIX framework
+  calls cleanly.
+- Disables ambient-mode metadata so AOSP does not require the signature-only
+  `AMBIENT_WALLPAPER` permission, removes `SnowmountainPreviewSuperWallpaper`,
+  and sets the service label to `"Snow Mountain"`.
+- Removes unguarded `Settings.Global` sunrise/sunset writes while preserving the
+  session renderer updates.
+- Isolates preview engines so Wallpaper Picker previews do not disrupt the live
+  MRE player or worker thread.
+- Bypasses the stale unlock state checks, posts `"Desk"` immediately on
+  `ACTION_USER_PRESENT`, and raises visible pause delays so the unlock animation
+  and continuous rendering work.
+
+An optional **Delay screen-off zoom-out (Snow Mountain)** patch is also
+available with the same configurable 100–1000 ms delay (default 500 ms). It
+defers the inlined `android.wallpaper.goingtosleep` AOD transition and cancels
+any pending transition on `android.wallpaper.wakingup` or engine destruction.
 
 ## 🛠️ Building locally
 
