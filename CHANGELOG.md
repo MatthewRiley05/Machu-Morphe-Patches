@@ -1,3 +1,9 @@
+## [2.2.0-dev.1](https://github.com/MatthewRiley05/Machu-Morphe-Patches/compare/v2.1.1...v2.2.0-dev.1) (2026-12-05)
+
+### ✨ New Features
+
+* **mars-wallpaper:** add Mars Super Wallpaper AOSP patches ([5c9e685](https://github.com/MatthewRiley05/Machu-Morphe-Patches/commit/5c9e68596a0f46b4a4e78c33f437846612415d96))
+
 ## [2.1.1](https://github.com/MatthewRiley05/Machu-Morphe-Patches/compare/v2.1.0...v2.1.1) (2026-11-24)
 
 ### 🐛 Bug Fixes
