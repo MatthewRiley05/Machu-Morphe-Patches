@@ -1,3 +1,9 @@
+## [2.2.0-dev.2](https://github.com/MatthewRiley05/Machu-Morphe-Patches/compare/v2.2.0-dev.1...v2.2.0-dev.2) (2026-12-05)
+
+### ✨ New Features
+
+* **saturn-wallpaper:** add Saturn Super Wallpaper AOSP patches ([9af1e0e](https://github.com/MatthewRiley05/Machu-Morphe-Patches/commit/9af1e0e494b5c5bdaaa32795cbc1a0576b601b7d))
+
 ## [2.2.0-dev.1](https://github.com/MatthewRiley05/Machu-Morphe-Patches/compare/v2.1.1...v2.2.0-dev.1) (2026-12-05)
 
 ### ✨ New Features
